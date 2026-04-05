@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flora and Ulysses Chapter 1-11 Quiz</title>
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #4338ca;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .quiz-container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 6px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin: 0;
+            color: var(--secondary-color);
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        .question-box h2 {
+            font-size: 20px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background-color: #f1f5f9;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-btn:hover {
+            background-color: #e2e8f0;
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary-color);
+            background-color: #eef2ff;
+        }
+
+        .option-btn.correct {
+            background-color: #dcfce7;
+            border-color: var(--success-color);
+            color: #166534;
+        }
+
+        .option-btn.wrong {
+            background-color: #fee2e2;
+            border-color: var(--error-color);
+            color: #991b1b;
+        }
+
+        .feedback {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .next-btn {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .next-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .result-screen {
+            text-align: center;
+            display: none;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <div class="progress-bar" id="progress"></div>
+        
+        <div id="quiz-screen">
+            <div class="header">
+                <h1>Flora & Ulysses Quiz</h1>
+                <p id="question-counter">Question 1 of 10</p>
+            </div>
+
+            <div class="question-box">
+                <h2 id="question-text">Question loading...</h2>
+                <div class="options" id="options-container">
+                    <!-- Options will be loaded here -->
+                </div>
+            </div>
+
+            <div class="feedback" id="feedback-box">
+                <strong id="feedback-title"></strong>
+                <p id="feedback-text" style="margin-top: 10px; font-size: 15px;"></p>
+            </div>
+
+            <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next Question</button>
+        </div>
+
+        <div class="result-screen" id="result-screen">
+            <div class="score-circle" id="final-score">0/10</div>
+            <h2 id="result-msg">Great Job!</h2>
+            <p id="result-desc">You've finished the Chapter 1-11 review.</p>
+            <button class="next-btn" style="display: block;" onclick="location.reload()">Try Again</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                q: "What is the name of the vacuum cleaner in the story?",
+                a: ["Ulysses 2000X", "The Super Sucker", "Flora 500", "The Turbo 300"],
+                correct: 0,
+                rationale: "The machine is named 'Ulysses 2000X', and Flora names the squirrel after it."
+            },
+            {
+                q: "What does Flora call herself because she is realistic and careful?",
+                a: ["A superhero", "A natural-born cynic", "A romance writer", "A professional reader"],
+                correct: 1,
+                rationale: "Flora calls herself a 'natural-born cynic' to protect her feelings."
+            },
+            {
+                q: "How did Flora save the squirrel?",
+                a: ["She gave him food", "She called 911", "She performed CPR", "She put him in a box"],
+                correct: 2,
+                rationale: "She used CPR (cardiopulmonary resuscitation) which she learned from her comic books."
+            },
+            {
+                q: "What is the name of Flora's favorite comic book hero?",
+                a: ["Spider-Man", "Batman", "Incandesto!", "Super Squirrel"],
+                correct: 2,
+                rationale: "Incandesto! is the hero who gives Flora 'words to live by'."
+            },
+            {
+                q: "After the accident, the squirrel's brain felt ______.",
+                a: ["Empty", "Roomier and full of light", "Very small", "Heavy and tired"],
+                correct: 1,
+                rationale: "He felt his brain expand, and he could suddenly understand everything humans said."
+            },
+            {
+                q: "What did Ulysses do to show his new super strength?",
+                a: ["He broke a tree", "He lifted the vacuum cleaner", "He flew away", "He bit a cat"],
+                correct: 1,
+                rationale: "He lifted the heavy Ulysses 2000X vacuum with just one paw."
+            },
+            {
+                q: "Flora's mother writes ______ novels.",
+                a: ["Action", "Science Fiction", "Horror", "Romance"],
+                correct: 3,
+                rationale: "Flora's mother is a romance novelist, but Flora (the cynic) hates those books."
+            },
+            {
+                q: "Who is 'Mary Ann'?",
+                a: ["Flora's best friend", "The neighbor's cat", "A shepherdess lamp", "A real sheep"],
+                correct: 2,
+                rationale: "Mary Ann is a shepherdess lamp that Flora's mother loves very much."
+            },
+            {
+                q: "Which word best describes how Ulysses feels now?",
+                a: ["Terrified", "Spectacular", "Angry", "Bored"],
+                correct: 1,
+                rationale: "He feels 'spectacular, strong, and capable' (and very hungry!)."
+            },
+            {
+                q: "At the end of Ch 11, where does Flora take the squirrel?",
+                a: ["To the hospital", "To the woods", "To her bedroom", "To a pet shop"],
+                correct: 2,
+                rationale: "Flora sneaks him into her bedroom to keep him safe and secret."
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            answered = false;
+            const qData = quizData[currentQ];
+            
+            // UI Update
+            document.getElementById('progress').style.width = `${((currentQ) / quizData.length) * 100}%`;
+            document.getElementById('question-counter').innerText = `Question ${currentQ + 1} of ${quizData.length}`;
+            document.getElementById('question-text').innerText = qData.q;
+            document.getElementById('feedback-box').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'none';
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            qData.a.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(index, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(idx, btn) {
+            if (answered) return;
+            answered = true;
+
+            const qData = quizData[currentQ];
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackText = document.getElementById('feedback-text');
+
+            if (idx === qData.correct) {
+                btn.classList.add('correct');
+                score++;
+                feedbackTitle.innerText = "Correct! Well done! 🎉";
+                feedbackTitle.style.color = "var(--success-color)";
+            } else {
+                btn.classList.add('wrong');
+                feedbackTitle.innerText = "Oops! Not quite. 🐿️";
+                feedbackTitle.style.color = "var(--error-color)";
+                // Show the correct one
+                document.querySelectorAll('.option-btn')[qData.correct].classList.add('correct');
+            }
+
+            feedbackText.innerText = qData.rationale;
+            feedbackBox.style.display = 'block';
+            document.getElementById('next-btn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').style.display = 'none';
+            document.getElementById('progress').style.width = '100%';
+            const resultScreen = document.getElementById('result-screen');
+            resultScreen.style.display = 'block';
+            
+            document.getElementById('final-score').innerText = `${score}/${quizData.length}`;
+            
+            const msg = document.getElementById('result-msg');
+            if (score === 10) msg.innerText = "Perfect! You're a Superhero! ⚡";
+            else if (score >= 7) msg.innerText = "Great Job! You really paid attention! 👍";
+            else msg.innerText = "Good try! Let's review the story again. 😊";
+        }
+
+        // Start
+        window.onload = loadQuestion;
+    </script>
+</body>
+</html>
